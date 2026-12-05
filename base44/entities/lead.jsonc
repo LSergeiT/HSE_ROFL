@@ -1,0 +1,32 @@
+{
+  "name": "Lead",
+  "type": "object",
+  "properties": {
+    "name": { "type": "string", "description": "Имя заявителя", "minLength": 1 },
+    "phone": { "type": "string", "description": "Телефон для связи" },
+    "email": { "type": "string", "format": "email", "description": "Электронная почта" },
+    "interest": {
+      "type": "string",
+      "enum": [
+        "Готовый агродрон",
+        "Распылительный модуль",
+        "Программное обеспечение",
+        "Комплексное решение",
+        "Консультация"
+      ]
+    },
+    "drone_model": { "type": "string", "description": "Модель имеющегося БПЛА, если есть" },
+    "territory": { "type": "string", "description": "Тип территории или задача" },
+    "comment": { "type": "string", "description": "Дополнительная информация" },
+    "source": { "type": "string", "default": "website" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "status": { "type": "string", "enum": ["new", "in_progress", "closed"], "default": "new" }
+  },
+  "required": ["name", "interest"],
+  "rls": {
+    "create": true,
+    "read": { "user_condition": { "role": "admin" } },
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": { "user_condition": { "role": "admin" } }
+  }
+}
